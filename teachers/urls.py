@@ -1,4 +1,7 @@
 from django.urls import path
+from . import views
 
-# Placeholder URLs until Member 2 implements teachers/urls.py
-urlpatterns = []
+urlpatterns = [
+    path('dashboard/', views.teacher_dashboard, name='teacher_dashboard'),
+    path('profile/edit/', views.teacher_profile_edit, name='teacher_profile_edit'),
+]
