@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Teacher Dashboard | Tuition Master{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Teacher Workspace</h2>
+        <p class="text-muted mb-0">Welcome, {{ user.get_full_name|default:user.username }}</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'teacher_profile_edit' %}" class="btn btn-outline-primary">Edit Profile</a>
+        {% url 'lesson_create' as lesson_create_url %}
+        {% if lesson_create_url %}
+            <a href="{{ lesson_create_url }}" class="btn btn-tm-teal">+ Upload Demo Lesson</a>
+        {% else %}
+            <span class="btn btn-tm-teal disabled" aria-disabled="true">+ Upload Demo Lesson</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card card-tm p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="fw-bold mb-0">Profile Details</h5>
+                {% if user.is_verified %}
+                    <span class="badge bg-success">Verified Teacher</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pending Admin Verification</span>
+                {% endif %}
+            </div>
+            <p class="small text-muted mb-2"><strong>Qualifications:</strong> {{ profile.qualifications }}</p>
+            <p class="small text-muted mb-2"><strong>City:</strong> {{ profile.city }} &bull; <strong>Experience:</strong> {{ profile.experience_years }} yrs</p>
+            <p class="small text-muted mb-2"><strong>Fee:</strong> LKR {{ profile.hourly_rate_lkr }}/hr</p>
+            <p class="small mb-3">{{ profile.bio }}</p>
+            <div>
+                <strong class="small d-block mb-1">Subjects Taught:</strong>
+                {% for sub in profile.subjects.all %}
+                    <span class="badge bg-primary me-1">{{ sub.name }}</span>
+                {% empty %}
+                    <span class="text-muted small">No subjects selected yet.</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card card-tm p-4 h-100">
+            <h5 class="fw-bold mb-3">My Demo Lessons ({{ lessons|length }})</h5>
+            {% if lessons %}
+                <div class="list-group list-group-flush">
+                    {% for lesson in lessons %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <div>
+                                <h6 class="mb-0 fw-semibold">{{ lesson.title }}</h6>
+                                <small class="text-muted">{{ lesson.subject.name }} &bull; {{ lesson.topic }}</small>
+                            </div>
+                            <div class="btn-group btn-group-sm">
+                                {% url 'lesson_edit' lesson.pk as lesson_edit_url %}
+                                {% url 'lesson_delete' lesson.pk as lesson_delete_url %}
+                                <a href="{{ lesson_edit_url|default:'#' }}" class="btn btn-outline-secondary">Edit</a>
+                                <a href="{{ lesson_delete_url|default:'#' }}" class="btn btn-outline-danger">Delete</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">You have not uploaded any demo lessons yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
