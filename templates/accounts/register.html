@@ -1,16 +1,30 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Register | Tuition Master{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card card-tm p-4">
-            <h3 class="fw-bold mb-3">Create Account</h3>
-            <form method="post">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="btn btn-tm-teal w-100">Create Account</button>
-            </form>
-            <p class="small text-muted mt-3 mb-0">Already have an account? <a href="{% url 'login' %}">Sign in here</a></p>
+    <div class="col-lg-10">
+        <div class="card card-tm auth-split-card overflow-hidden shadow-sm">
+            <div class="row g-0">
+                <div class="col-md-5 d-none d-md-flex flex-column justify-content-between auth-visual-pane p-4 text-white">
+                    <div>
+                        <span class="badge bg-warning text-dark fw-semibold mb-2">Join Group 02</span>
+                        <h4 class="fw-bold">Start Learning or Teaching Today</h4>
+                        <p class="small opacity-75 mb-0">Students preview real demo lessons free; Teachers showcase their expertise to thousands of learners.</p>
+                    </div>
+                    <img src="{% static 'images/auth-visual.jpg' %}" alt="Tuition Master academic excellence" class="img-fluid rounded-3 shadow-sm mt-3">
+                </div>
+                <div class="col-md-7 p-4 p-md-5">
+                    <h3 class="fw-bold mb-1">Create Account</h3>
+                    <p class="text-muted small mb-4">Choose Student or Teacher role to get started.</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-tm-teal w-100 py-2 fw-semibold">Create Account</button>
+                    </form>
+                    <p class="small text-muted mt-3 mb-0">Already have an account? <a href="{% url 'login' %}" class="fw-semibold">Sign in here</a></p>
+                </div>
+            </div>
         </div>
     </div>
 </div>

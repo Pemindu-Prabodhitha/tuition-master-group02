@@ -26,14 +26,25 @@ class Lesson(models.Model):
     class Meta:
         ordering = ['-created_at']
 
-    def get_embed_url(self):
-        """Extracts the 11-character YouTube video ID using regex and returns an iframe-safe embed URL."""
+    def get_video_id(self):
+        """Extracts the 11-character YouTube video ID if present."""
         pattern = r'(?:v=|\/)([0-9A-Za-z_-]{11}).*'
         match = re.search(pattern, self.video_url)
-        if match:
-            video_id = match.group(1)
+        return match.group(1) if match else None
+
+    def get_embed_url(self):
+        """Returns an iframe-safe YouTube embed URL."""
+        video_id = self.get_video_id()
+        if video_id:
             return f"https://www.youtube.com/embed/{video_id}"
         return self.video_url
+
+    def get_thumbnail_url(self):
+        """Returns the YouTube thumbnail URL when available."""
+        video_id = self.get_video_id()
+        if video_id:
+            return f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg"
+        return ""
 
     def __str__(self):
         return f"{self.title} - {self.subject.name}"
