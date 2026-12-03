@@ -2,22 +2,34 @@
 {% load static %}
 {% block title %}Welcome | Tuition Master Sri Lanka{% endblock %}
 {% block content %}
-<div class="hero-tm p-4 p-md-5 mb-5 rounded-4 text-white shadow-sm">
+<div class="hero-tm p-4 p-md-5 mb-4 rounded-4 text-white shadow-sm">
     <div class="row align-items-center g-4">
         <div class="col-lg-7 py-2">
             <span class="badge bg-warning text-dark fw-semibold mb-3 px-3 py-2 rounded-pill">Sri Lanka's Demo-First Tuition Directory</span>
             <h1 class="display-5 fw-bold mb-3">Preview Teaching Styles Before You Enroll</h1>
             <p class="lead opacity-90 mb-4">Watch real demo lessons from verified Sri Lankan tuition masters, compare explanations, and connect directly via WhatsApp.</p>
-            <div class="d-flex flex-wrap gap-3 mb-4">
-                <a href="{% url 'lesson_catalog' %}" class="btn btn-warning btn-lg fw-semibold px-4 shadow-sm">Explore Demo Lessons</a>
-                {% if not user.is_authenticated %}
-                    <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg px-4">Join as Teacher or Student</a>
-                {% endif %}
-            </div>
-            <div class="d-flex flex-wrap gap-4 pt-2 border-top border-light border-opacity-25 small">
-                <div><strong class="d-block fs-5">100%</strong><span class="opacity-75">Verified Tutors</span></div>
-                <div><strong class="d-block fs-5">{{ subjects|length }}</strong><span class="opacity-75">Academic Subjects</span></div>
-                <div><strong class="d-block fs-5">0 Fees</strong><span class="opacity-75">Direct WhatsApp Contact</span></div>
+            <form method="get" action="{% url 'lesson_catalog' %}" class="bg-white p-2 rounded-3 shadow-sm mb-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-6">
+                        <input type="text" name="q" class="form-control border-0" placeholder="Search subject, topic, or teacher...">
+                    </div>
+                    <div class="col-md-3">
+                        <select name="subject" class="form-select border-0 bg-light">
+                            <option value="">All Subjects</option>
+                            {% for sub in subjects %}
+                                <option value="{{ sub.id }}">{{ sub.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3 d-grid">
+                        <button type="submit" class="btn btn-tm-primary fw-semibold">Find Lessons</button>
+                    </div>
+                </div>
+            </form>
+            <div class="d-flex flex-wrap gap-3 small opacity-75">
+                <span>&#10003; Verified Tutors</span>
+                <span>&#10003; {{ subjects|length }} Subjects</span>
+                <span>&#10003; Direct WhatsApp Contact</span>
             </div>
         </div>
         <div class="col-lg-5">
@@ -31,7 +43,7 @@
 {% if subjects %}
 <div class="mb-5">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="fw-bold mb-0">Browse by Subject</h4>
+        <h5 class="fw-bold mb-0">Popular Subjects</h5>
         <a href="{% url 'lesson_catalog' %}" class="text-decoration-none fw-semibold small">View all &rarr;</a>
     </div>
     <div class="d-flex flex-wrap gap-2">
@@ -46,7 +58,7 @@
 {% endif %}
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h3 class="fw-bold mb-0">Latest Demo Lessons</h3>
+    <h4 class="fw-bold mb-0">Latest Demo Lessons</h4>
     <a href="{% url 'lesson_catalog' %}" class="btn btn-outline-primary btn-sm">Browse All</a>
 </div>
 <div class="row g-4">
@@ -72,8 +84,7 @@
                             {% endif %}
                         </div>
                         <h5 class="fw-bold mb-1">{{ lesson.title }}</h5>
-                        <p class="small text-muted mb-2">Topic: {{ lesson.topic }}</p>
-                        <p class="small text-secondary mb-3">{{ lesson.description|truncatewords:16 }}</p>
+                        <p class="small text-muted mb-2">{{ lesson.topic }}</p>
                     </div>
                 </div>
                 <div class="px-3 py-2 border-top bg-light bg-opacity-50 d-flex justify-content-between align-items-center">
@@ -81,7 +92,7 @@
                         <span class="avatar-circle">{{ lesson.teacher.first_name|default:lesson.teacher.username|slice:":1"|upper }}</span>
                         <small class="fw-semibold text-dark">{{ lesson.teacher.get_full_name|default:lesson.teacher.username }}</small>
                     </div>
-                    <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-sm btn-tm-primary">Watch Demo</a>
+                    <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-sm btn-tm-primary">Watch</a>
                 </div>
             </div>
         </div>

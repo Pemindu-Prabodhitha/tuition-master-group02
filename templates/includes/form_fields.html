@@ -8,10 +8,25 @@
 
 {% for field in form %}
     <div class="mb-3">
-        <label class="form-label fw-semibold small text-dark" for="{{ field.id_for_label }}">
-            {{ field.label }}
-            {% if field.field.required %}<span class="text-danger">*</span>{% endif %}
-        </label>
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label fw-semibold small text-dark mb-0" for="{{ field.id_for_label }}">
+                {{ field.label }}
+                {% if field.field.required %}<span class="text-danger">*</span>{% endif %}
+            </label>
+            {% if field.help_text %}
+                <button
+                    class="hint-toggle-btn"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#hint-{{ field.html_name }}"
+                    aria-expanded="false"
+                    aria-controls="hint-{{ field.html_name }}"
+                >
+                    Show rules
+                </button>
+            {% endif %}
+        </div>
+
         {% if field.field.widget.input_type == 'checkbox' and field.name == 'subjects' %}
             <div class="border rounded-3 p-3 bg-light bg-opacity-50 subject-checkbox-group">
                 {{ field }}
@@ -19,11 +34,17 @@
         {% else %}
             {{ field }}
         {% endif %}
+
         {% if field.help_text %}
-            <div class="form-text small text-muted">{{ field.help_text|safe }}</div>
+            <div class="collapse mt-1" id="hint-{{ field.html_name }}">
+                <div class="form-text small text-muted bg-light rounded-2 px-2 py-1 border">
+                    {{ field.help_text|safe }}
+                </div>
+            </div>
         {% endif %}
+
         {% if field.errors %}
-            <div class="invalid-feedback d-block fw-medium">
+            <div class="invalid-feedback d-block fw-medium mt-1">
                 {% for error in field.errors %}
                     <div>{{ error }}</div>
                 {% endfor %}

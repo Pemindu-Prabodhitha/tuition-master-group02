@@ -5,14 +5,15 @@
 <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
     <div>
         <h2 class="fw-bold mb-1">Find Your Tuition Master</h2>
-        <p class="text-muted mb-0">Search by topic, lesson title, subject, or verified instructor</p>
+        <p class="text-muted mb-0">Filter by subject, topic, location, fee, or verified tutors</p>
     </div>
+    <span class="text-muted small">{{ lessons|length }} lesson{{ lessons|length|pluralize }} found</span>
 </div>
 
 <form method="get" class="card card-tm p-3 mb-4 shadow-sm">
     <div class="row g-2 align-items-center">
-        <div class="col-md-5">
-            <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search topic, lesson title, or teacher name...">
+        <div class="col-md-4">
+            <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search topic, title, or teacher...">
         </div>
         <div class="col-md-3">
             <select name="subject" class="form-select">
@@ -23,13 +24,47 @@
             </select>
         </div>
         <div class="col-md-2">
-            <div class="form-check ms-md-2">
-                <input class="form-check-input" type="checkbox" name="verified" value="1" id="verCheck" {% if verified_only %}checked{% endif %}>
-                <label class="form-check-label small fw-medium" for="verCheck">Verified Only</label>
-            </div>
+            <select name="city" class="form-select">
+                <option value="">All Cities</option>
+                {% for c in cities %}
+                    <option value="{{ c }}" {% if selected_city == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
         </div>
-        <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-tm-primary">Search</button>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-tm-primary flex-grow-1">Search</button>
+            <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#moreFilters" aria-expanded="false">
+                Filters
+            </button>
+        </div>
+    </div>
+
+    <div class="collapse {% if selected_max_fee or verified_only or sort_by != 'newest' %}show{% endif %} mt-3 pt-3 border-top" id="moreFilters">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-3">
+                <select name="max_fee" class="form-select form-select-sm">
+                    <option value="">Any Hourly Fee</option>
+                    <option value="1500" {% if selected_max_fee == '1500' %}selected{% endif %}>Up to LKR 1,500/hr</option>
+                    <option value="2000" {% if selected_max_fee == '2000' %}selected{% endif %}>Up to LKR 2,000/hr</option>
+                    <option value="3000" {% if selected_max_fee == '3000' %}selected{% endif %}>Up to LKR 3,000/hr</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select name="sort" class="form-select form-select-sm">
+                    <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Sort: Newest First</option>
+                    <option value="duration" {% if sort_by == 'duration' %}selected{% endif %}>Sort: Shortest Duration</option>
+                    <option value="fee_low" {% if sort_by == 'fee_low' %}selected{% endif %}>Sort: Lowest Fee</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <div class="form-check ms-md-2">
+                    <input class="form-check-input" type="checkbox" name="verified" value="1" id="verCheck" {% if verified_only %}checked{% endif %}>
+                    <label class="form-check-label small fw-medium" for="verCheck">Verified Tutors Only</label>
+                </div>
+            </div>
+            <div class="col-md-3 text-md-end">
+                <a href="{% url 'lesson_catalog' %}" class="btn btn-link btn-sm text-decoration-none text-muted">Reset all</a>
+            </div>
         </div>
     </div>
 </form>
@@ -56,7 +91,6 @@
                         </div>
                         <h5 class="fw-bold mb-1">{{ lesson.title }}</h5>
                         <p class="small text-muted mb-2">{{ lesson.topic }}</p>
-                        <p class="small text-secondary mb-3">{{ lesson.description|truncatewords:18 }}</p>
                     </div>
                 </div>
                 <div class="px-3 py-2 border-top bg-light bg-opacity-50 d-flex justify-content-between align-items-center">
@@ -64,7 +98,7 @@
                         <span class="avatar-circle">{{ lesson.teacher.first_name|default:lesson.teacher.username|slice:":1"|upper }}</span>
                         <small class="text-muted fw-medium">{{ lesson.teacher.get_full_name|default:lesson.teacher.username }}</small>
                     </div>
-                    <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-sm btn-tm-teal">Preview &amp; Contact</a>
+                    <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-sm btn-tm-teal">Preview</a>
                 </div>
             </div>
         </div>

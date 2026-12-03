@@ -2,7 +2,7 @@ import urllib.parse
 from django.shortcuts import render, get_object_or_404
 from django.db.models import Q
 from lessons.models import Lesson
-from teachers.models import Subject
+from teachers.models import Subject, TeacherProfile
 
 
 def home_view(request):
@@ -17,10 +17,13 @@ def home_view(request):
 
 
 def lesson_catalog(request):
-    """Filters lessons by keyword (title, topic, or teacher name) and subject ID."""
+    """Filters lessons by keyword, subject, city, max fee, verification, and sort order."""
     query = request.GET.get('q', '').strip()
     subject_id = request.GET.get('subject', '').strip()
+    city = request.GET.get('city', '').strip()
+    max_fee = request.GET.get('max_fee', '').strip()
     verified_only = request.GET.get('verified', '') == '1'
+    sort_by = request.GET.get('sort', 'newest').strip()
 
     lessons = Lesson.objects.select_related('teacher', 'subject', 'teacher__teacher_profile').all()
 
@@ -28,22 +31,39 @@ def lesson_catalog(request):
         lessons = lessons.filter(
             Q(title__icontains=query) |
             Q(topic__icontains=query) |
+            Q(description__icontains=query) |
             Q(teacher__first_name__icontains=query) |
             Q(teacher__last_name__icontains=query) |
             Q(teacher__username__icontains=query)
         )
     if subject_id.isdigit():
         lessons = lessons.filter(subject_id=int(subject_id))
+    if city:
+        lessons = lessons.filter(teacher__teacher_profile__city__iexact=city)
+    if max_fee.isdigit():
+        lessons = lessons.filter(teacher__teacher_profile__hourly_rate_lkr__lte=int(max_fee))
     if verified_only:
         lessons = lessons.filter(teacher__is_verified=True)
 
+    sort_map = {
+        'newest': '-created_at',
+        'duration': 'duration_minutes',
+        'fee_low': 'teacher__teacher_profile__hourly_rate_lkr',
+    }
+    lessons = lessons.order_by(sort_map.get(sort_by, '-created_at'))
+
     subjects = Subject.objects.all()
+    cities = TeacherProfile.objects.exclude(city='').values_list('city', flat=True).distinct().order_by('city')
     context = {
         'lessons': lessons,
         'subjects': subjects,
+        'cities': cities,
         'query': query,
         'selected_subject': subject_id,
+        'selected_city': city,
+        'selected_max_fee': max_fee,
         'verified_only': verified_only,
+        'sort_by': sort_by,
     }
     return render(request, 'catalog/lesson_catalog.html', context)
 
@@ -54,7 +74,6 @@ def lesson_detail(request, pk):
         Lesson.objects.select_related('teacher', 'subject', 'teacher__teacher_profile'),
         pk=pk
     )
-    # Build clean WhatsApp deep link from teacher's phone number
     raw_phone = lesson.teacher.phone or ""
     digits_only = ''.join(ch for ch in raw_phone if ch.isdigit())
     whatsapp_url = ""

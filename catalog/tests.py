@@ -47,3 +47,12 @@ class CatalogTests(TestCase):
         self.assertEqual(detail_resp.status_code, 200)
         self.assertContains(detail_resp, 'https://www.youtube.com/embed/dQw4w9WgXcQ')
         self.assertContains(detail_resp, 'https://wa.me/94771234567')
+
+    def test_catalog_city_fee_and_sort_filters(self):
+        match_resp = self.client.get(reverse('lesson_catalog'), {'city': 'Kelaniya', 'max_fee': '2000', 'sort': 'fee_low'})
+        self.assertEqual(match_resp.status_code, 200)
+        self.assertContains(match_resp, 'Integration Basics')
+
+        miss_resp = self.client.get(reverse('lesson_catalog'), {'city': 'Galle'})
+        self.assertEqual(miss_resp.status_code, 200)
+        self.assertNotContains(miss_resp, 'Integration Basics')
