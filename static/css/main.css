@@ -114,6 +114,15 @@ body {
     box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.18);
 }
 
+.errorlist {
+    color: #dc2626;
+    font-size: 0.875rem;
+    font-weight: 500;
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0.4rem;
+}
+
 main { flex: 1; }
 footer {
     background-color: #0f172a;

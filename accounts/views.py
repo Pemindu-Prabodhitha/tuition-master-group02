@@ -16,6 +16,7 @@ def register_view(request):
             login(request, user)
             messages.success(request, f"Welcome, {user.first_name}! Account created as {user.get_role_display()}.")
             return redirect('dashboard_redirect')
+        messages.error(request, "Please correct the errors below to complete registration.")
     else:
         form = RegisterForm()
     return render(request, 'accounts/register.html', {'form': form})
