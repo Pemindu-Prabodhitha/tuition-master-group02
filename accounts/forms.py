@@ -36,3 +36,29 @@ class RegisterForm(UserCreationForm):
         if phone and not re.match(r'^\+?[0-9\s-]{9,15}$', phone):
             raise forms.ValidationError("Enter a valid phone number (e.g., +94771234567).")
         return phone
+
+
+class AccountSettingsForm(forms.ModelForm):
+    """Allows authenticated users to update their contact and profile details."""
+
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'email', 'phone']
+        widgets = {
+            'first_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'First name'}),
+            'last_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Last name'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'you@example.com'}),
+            'phone': forms.TextInput(attrs={'class': 'form-control', 'placeholder': '+94771234567'}),
+        }
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email', '').strip().lower()
+        if User.objects.filter(email__iexact=email).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError("Another account is already using this email address.")
+        return email
+
+    def clean_phone(self):
+        phone = self.cleaned_data.get('phone', '').strip()
+        if phone and not re.match(r'^\+?[0-9\s-]{9,15}$', phone):
+            raise forms.ValidationError("Enter a valid phone number (e.g., +94771234567).")
+        return phone

@@ -61,6 +61,21 @@ class AccountsAuthTests(TestCase):
         self.assertContains(resp, 'An account with this email address already exists.')
         self.assertContains(resp, 'Enter a valid phone number')
 
+    def test_account_settings_updates_profile(self):
+        user = User.objects.create_user(username='setuser', email='old@example.com', password='StrongPass123!', role=User.Role.STUDENT)
+        self.client.login(username='setuser', password='StrongPass123!')
+        resp = self.client.post(reverse('account_settings'), {
+            'action': 'profile',
+            'first_name': 'Updated',
+            'last_name': 'Name',
+            'email': 'new@example.com',
+            'phone': '+94771234567',
+        })
+        self.assertRedirects(resp, reverse('account_settings'))
+        user.refresh_from_db()
+        self.assertEqual(user.first_name, 'Updated')
+        self.assertEqual(user.email, 'new@example.com')
+
     def test_login_and_logout_flow(self):
         User.objects.create_user(username='stu2', password='StrongPass123!', role=User.Role.STUDENT)
         login_resp = self.client.post(reverse('login'), {

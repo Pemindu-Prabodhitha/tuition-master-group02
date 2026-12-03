@@ -1,9 +1,9 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import login, logout
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth import login, logout, update_session_auth_hash
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from .forms import RegisterForm
+from .forms import RegisterForm, AccountSettingsForm
 
 
 def register_view(request):
@@ -55,3 +55,37 @@ def dashboard_redirect(request):
     elif user.is_teacher_user():
         return redirect('teacher_dashboard')
     return redirect('lesson_catalog')
+
+
+@login_required
+def account_settings(request):
+    """Allows any logged-in user to update profile details or change password."""
+    profile_form = AccountSettingsForm(instance=request.user)
+    password_form = PasswordChangeForm(user=request.user)
+    for field in password_form.fields.values():
+        field.widget.attrs['class'] = 'form-control'
+
+    if request.method == 'POST':
+        action = request.POST.get('action', 'profile')
+        if action == 'password':
+            password_form = PasswordChangeForm(user=request.user, data=request.POST)
+            for field in password_form.fields.values():
+                field.widget.attrs['class'] = 'form-control'
+            if password_form.is_valid():
+                user = password_form.save()
+                update_session_auth_hash(request, user)
+                messages.success(request, "Your password has been updated.")
+                return redirect('account_settings')
+            messages.error(request, "Please correct the password errors below.")
+        else:
+            profile_form = AccountSettingsForm(request.POST, instance=request.user)
+            if profile_form.is_valid():
+                profile_form.save()
+                messages.success(request, "Account settings saved.")
+                return redirect('account_settings')
+            messages.error(request, "Please correct the errors below.")
+
+    return render(request, 'accounts/settings.html', {
+        'profile_form': profile_form,
+        'password_form': password_form,
+    })

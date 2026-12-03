@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tmShield" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="tmGold" x1="20" y1="18" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#tmShield)"/>
+  <path d="M32 14L14 23L32 32L50 23L32 14Z" fill="#FFFFFF"/>
+  <path d="M21 28.5V37C21 40.5 25.9 43.5 32 43.5C38.1 43.5 43 40.5 43 37V28.5L32 34L21 28.5Z" fill="#E2E8F0"/>
+  <circle cx="46" cy="44" r="10" fill="url(#tmGold)" stroke="#0F172A" stroke-width="2"/>
+  <path d="M43.5 40.2L50 44L43.5 47.8V40.2Z" fill="#FFFFFF"/>
+</svg>

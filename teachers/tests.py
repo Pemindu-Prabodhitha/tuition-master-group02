@@ -124,3 +124,14 @@ class TeacherModelsAndViewsTests(TestCase):
             'hourly_rate_lkr': 1800,
         })
         self.assertTrue(form.is_valid())
+
+    def test_teacher_can_add_new_subject(self):
+        self.client.login(username='teacher1', password='StrongPassword123!')
+        resp = self.client.post(reverse('teacher_add_subject'), {
+            'subject_name': 'Biology',
+            'grade_level': 'G.C.E. A/L',
+        })
+        self.assertRedirects(resp, reverse('teacher_dashboard'))
+        self.assertTrue(Subject.objects.filter(name='Biology').exists())
+        profile = TeacherProfile.objects.get(user=self.teacher)
+        self.assertTrue(profile.subjects.filter(name='Biology').exists())

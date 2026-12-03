@@ -32,13 +32,28 @@
             <p class="small text-muted mb-2"><strong>City:</strong> {{ profile.city }} &bull; <strong>Experience:</strong> {{ profile.experience_years }} yrs</p>
             <p class="small text-muted mb-2"><strong>Fee:</strong> LKR {{ profile.hourly_rate_lkr }}/hr</p>
             <p class="small mb-3">{{ profile.bio }}</p>
-            <div>
-                <strong class="small d-block mb-1">Subjects Taught:</strong>
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <strong class="small">Subjects Taught:</strong>
+                    <button class="hint-toggle-btn" type="button" data-bs-toggle="collapse" data-bs-target="#addSubjectBox" aria-expanded="false">
+                        + Add Subject
+                    </button>
+                </div>
                 {% for sub in profile.subjects.all %}
-                    <span class="badge bg-primary me-1">{{ sub.name }}</span>
+                    <span class="badge bg-primary me-1 mb-1">{{ sub.name }}</span>
                 {% empty %}
                     <span class="text-muted small">No subjects selected yet.</span>
                 {% endfor %}
+                <div class="collapse mt-2" id="addSubjectBox">
+                    <form method="post" action="{% url 'teacher_add_subject' %}" class="p-2 bg-light rounded-3 border">
+                        {% csrf_token %}
+                        <div class="input-group input-group-sm mb-2">
+                            <input type="text" name="subject_name" class="form-control" placeholder="New subject (e.g., Chemistry)" required>
+                            <input type="text" name="grade_level" class="form-control" value="G.C.E. A/L" placeholder="Level" style="max-width: 110px;">
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-tm-primary w-100">Save Subject</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
