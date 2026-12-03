@@ -1,17 +1,8 @@
-from django.http import HttpResponse
 from django.urls import path
+from . import views
 
-
-def _placeholder_home(request):
-    return HttpResponse("Tuition Master — Home (Member 4 Catalog pending)")
-
-
-def _placeholder_catalog(request):
-    return HttpResponse("Tuition Master — Lesson Catalog (Member 4 Catalog pending)")
-
-
-# Minimal placeholder routes so base.html {% url 'home' %} and {% url 'lesson_catalog' %} resolve
 urlpatterns = [
-    path('', _placeholder_home, name='home'),
-    path('catalog/', _placeholder_catalog, name='lesson_catalog'),
+    path('', views.home_view, name='home'),
+    path('browse/', views.lesson_catalog, name='lesson_catalog'),
+    path('browse/<int:pk>/', views.lesson_detail, name='lesson_detail'),
 ]

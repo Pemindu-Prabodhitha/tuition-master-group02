@@ -1,3 +1,49 @@
 from django.test import TestCase
+from django.urls import reverse
+from accounts.models import User
+from teachers.models import Subject, TeacherProfile
+from lessons.models import Lesson
 
-# Create your tests here.
+
+class CatalogTests(TestCase):
+    def setUp(self):
+        self.teacher = User.objects.create_user(
+            username='kasun',
+            first_name='Kasun',
+            last_name='Perera',
+            phone='+94771234567',
+            password='Password123!',
+            role=User.Role.TEACHER,
+            is_verified=True,
+        )
+        TeacherProfile.objects.create(
+            user=self.teacher,
+            qualifications='B.Sc. Physics',
+            bio='Experienced tutor',
+            city='Kelaniya',
+            hourly_rate_lkr=2000,
+        )
+        self.subject = Subject.objects.create(name='Combined Maths', grade_level='A/L')
+        self.lesson = Lesson.objects.create(
+            teacher=self.teacher,
+            subject=self.subject,
+            title='Integration Basics',
+            topic='Calculus',
+            description='Clear introduction to integration.',
+            video_url='https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            duration_minutes=30,
+        )
+
+    def test_home_catalog_search_and_detail(self):
+        home_resp = self.client.get(reverse('home'))
+        self.assertEqual(home_resp.status_code, 200)
+        self.assertContains(home_resp, 'Integration Basics')
+
+        search_resp = self.client.get(reverse('lesson_catalog'), {'q': 'Calculus', 'verified': '1'})
+        self.assertEqual(search_resp.status_code, 200)
+        self.assertContains(search_resp, 'Integration Basics')
+
+        detail_resp = self.client.get(reverse('lesson_detail', args=[self.lesson.pk]))
+        self.assertEqual(detail_resp.status_code, 200)
+        self.assertContains(detail_resp, 'https://www.youtube.com/embed/dQw4w9WgXcQ')
+        self.assertContains(detail_resp, 'https://wa.me/94771234567')

@@ -1,3 +1,72 @@
-from django.shortcuts import render
+import urllib.parse
+from django.shortcuts import render, get_object_or_404
+from django.db.models import Q
+from lessons.models import Lesson
+from teachers.models import Subject
 
-# Create your views here.
+
+def home_view(request):
+    """Renders the public landing page with featured demo lessons and subjects."""
+    featured_lessons = Lesson.objects.select_related('teacher', 'subject')[:6]
+    subjects = Subject.objects.all()
+    context = {
+        'featured_lessons': featured_lessons,
+        'subjects': subjects,
+    }
+    return render(request, 'catalog/home.html', context)
+
+
+def lesson_catalog(request):
+    """Filters lessons by keyword (title, topic, or teacher name) and subject ID."""
+    query = request.GET.get('q', '').strip()
+    subject_id = request.GET.get('subject', '').strip()
+    verified_only = request.GET.get('verified', '') == '1'
+
+    lessons = Lesson.objects.select_related('teacher', 'subject', 'teacher__teacher_profile').all()
+
+    if query:
+        lessons = lessons.filter(
+            Q(title__icontains=query) |
+            Q(topic__icontains=query) |
+            Q(teacher__first_name__icontains=query) |
+            Q(teacher__last_name__icontains=query) |
+            Q(teacher__username__icontains=query)
+        )
+    if subject_id.isdigit():
+        lessons = lessons.filter(subject_id=int(subject_id))
+    if verified_only:
+        lessons = lessons.filter(teacher__is_verified=True)
+
+    subjects = Subject.objects.all()
+    context = {
+        'lessons': lessons,
+        'subjects': subjects,
+        'query': query,
+        'selected_subject': subject_id,
+        'verified_only': verified_only,
+    }
+    return render(request, 'catalog/lesson_catalog.html', context)
+
+
+def lesson_detail(request, pk):
+    """Displays embedded video player, teacher profile, and dynamic WhatsApp contact link."""
+    lesson = get_object_or_404(
+        Lesson.objects.select_related('teacher', 'subject', 'teacher__teacher_profile'),
+        pk=pk
+    )
+    # Build clean WhatsApp deep link from teacher's phone number
+    raw_phone = lesson.teacher.phone or ""
+    digits_only = ''.join(ch for ch in raw_phone if ch.isdigit())
+    whatsapp_url = ""
+    if digits_only:
+        msg = urllib.parse.quote(
+            f"Hello {lesson.teacher.get_full_name() or lesson.teacher.username}, "
+            f"I watched your '{lesson.title}' demo on Tuition Master and would like to inquire about classes."
+        )
+        whatsapp_url = f"https://wa.me/{digits_only}?text={msg}"
+
+    context = {
+        'lesson': lesson,
+        'whatsapp_url': whatsapp_url,
+    }
+    return render(request, 'catalog/lesson_detail.html', context)
