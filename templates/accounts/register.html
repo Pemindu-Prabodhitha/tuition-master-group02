@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Register | Tuition Master{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-tm p-4">
+            <h3 class="fw-bold mb-3">Create Account</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-tm-teal w-100">Create Account</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
