@@ -45,6 +45,22 @@ class AccountsAuthTests(TestCase):
         dash_resp = self.client.get(reverse('dashboard_redirect'))
         self.assertRedirects(dash_resp, reverse('lesson_catalog'))
 
+    def test_registration_rejects_duplicate_email_and_bad_phone(self):
+        User.objects.create_user(username='existing', email='taken@example.com', password='StrongPass123!')
+        resp = self.client.post(reverse('register'), {
+            'username': 'anotheruser',
+            'first_name': 'Kamal',
+            'last_name': 'Silva',
+            'email': 'taken@example.com',
+            'phone': 'abc',
+            'role': User.Role.STUDENT,
+            'password1': 'StrongPass123!',
+            'password2': 'StrongPass123!',
+        })
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'An account with this email address already exists.')
+        self.assertContains(resp, 'Enter a valid phone number')
+
     def test_login_and_logout_flow(self):
         User.objects.create_user(username='stu2', password='StrongPass123!', role=User.Role.STUDENT)
         login_resp = self.client.post(reverse('login'), {

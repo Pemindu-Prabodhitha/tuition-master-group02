@@ -1,36 +1,61 @@
 {% extends 'base.html' %}
 {% block title %}Admin Control Panel | Tuition Master{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
     <div>
         <h2 class="fw-bold mb-1">Platform Administration</h2>
-        <p class="text-muted mb-0">Verify tutors, manage user accounts, and organize academic subjects</p>
+        <p class="text-muted mb-0">Monitor platform analytics, verify tutors, and manage subjects</p>
+    </div>
+    <div class="text-end">
+        <span class="badge badge-tm-navy px-3 py-2">Verification Rate: {{ stats.verification_rate }}%</span>
     </div>
 </div>
 
 <div class="row g-3 mb-4">
     <div class="col-6 col-md-3">
-        <div class="card card-tm p-3 h-100">
-            <small class="text-muted">Total Teachers</small>
+        <div class="card card-tm kpi-card kpi-indigo p-3 h-100">
+            <small class="text-muted fw-medium">Total Teachers</small>
             <h3 class="fw-bold mb-0 mt-1">{{ stats.total_teachers }}</h3>
         </div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card card-tm p-3 h-100">
-            <small class="text-muted">Verified Teachers</small>
-            <h3 class="fw-bold text-success mb-0 mt-1">{{ stats.verified_teachers }}</h3>
+        <div class="card card-tm kpi-card kpi-teal p-3 h-100">
+            <small class="text-muted fw-medium">Verified Teachers</small>
+            <h3 class="fw-bold text-success mb-1 mt-1">{{ stats.verified_teachers }}</h3>
+            <div class="progress" style="height: 5px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: {{ stats.verification_rate }}%;"></div>
+            </div>
         </div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card card-tm p-3 h-100">
-            <small class="text-muted">Registered Students</small>
+        <div class="card card-tm kpi-card kpi-amber p-3 h-100">
+            <small class="text-muted fw-medium">Registered Students</small>
             <h3 class="fw-bold mb-0 mt-1">{{ stats.total_students }}</h3>
         </div>
     </div>
     <div class="col-6 col-md-3">
-        <div class="card card-tm p-3 h-100">
-            <small class="text-muted">Published Lessons</small>
+        <div class="card card-tm kpi-card kpi-slate p-3 h-100">
+            <small class="text-muted fw-medium">Published Lessons</small>
             <h3 class="fw-bold text-primary mb-0 mt-1">{{ stats.total_lessons }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-5">
+        <div class="card card-tm p-4 h-100">
+            <h6 class="fw-bold mb-3">User &amp; Verification Distribution</h6>
+            <div class="chart-container" style="position: relative; height: 240px;">
+                <canvas id="userDistributionChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card card-tm p-4 h-100">
+            <h6 class="fw-bold mb-3">Demo Lessons by Subject</h6>
+            <div class="chart-container" style="position: relative; height: 240px;">
+                <canvas id="lessonsBySubjectChart"></canvas>
+            </div>
         </div>
     </div>
 </div>
@@ -158,7 +183,7 @@
             <h6 class="fw-semibold small text-muted text-uppercase mb-2">Available Subjects ({{ subjects|length }})</h6>
             <div class="d-flex flex-wrap gap-2">
                 {% for sub in subjects %}
-                    <span class="badge bg-light text-dark border px-2 py-1">{{ sub.name }} ({{ sub.grade_level }})</span>
+                    <span class="badge bg-light text-dark border px-2 py-1">{{ sub.name }} ({{ sub.lesson_count }})</span>
                 {% empty %}
                     <span class="text-muted small">No subjects added yet.</span>
                 {% endfor %}
@@ -166,4 +191,64 @@
         </div>
     </div>
 </div>
+
+{{ chart_data|json_script:"admin-chart-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const rawData = document.getElementById('admin-chart-data');
+    if (!rawData || typeof Chart === 'undefined') return;
+    const data = JSON.parse(rawData.textContent);
+
+    const userCtx = document.getElementById('userDistributionChart');
+    if (userCtx) {
+        new Chart(userCtx, {
+            type: 'doughnut',
+            data: {
+                labels: data.user_labels,
+                datasets: [{
+                    data: data.user_counts,
+                    backgroundColor: ['#0F766E', '#D97706', '#1E3A8A'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } }
+                },
+                cutout: '64%'
+            }
+        });
+    }
+
+    const subjCtx = document.getElementById('lessonsBySubjectChart');
+    if (subjCtx) {
+        new Chart(subjCtx, {
+            type: 'bar',
+            data: {
+                labels: data.subject_labels,
+                datasets: [{
+                    label: 'Demo Lessons',
+                    data: data.subject_counts,
+                    backgroundColor: '#1E3A8A',
+                    borderRadius: 6,
+                    maxBarThickness: 44
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 }, grid: { color: '#f1f5f9' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    }
+});
+</script>
 {% endblock %}

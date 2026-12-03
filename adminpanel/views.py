@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
+from django.db.models import Count
 from django.contrib import messages
 from accounts.decorators import role_required
 from accounts.models import User
@@ -20,19 +21,36 @@ def admin_dashboard(request):
 
     teachers = User.objects.filter(role=User.Role.TEACHER).select_related('teacher_profile')
     students = User.objects.filter(role=User.Role.STUDENT)
-    subjects = Subject.objects.all()
+    subjects = Subject.objects.annotate(lesson_count=Count('lessons')).order_by('name')
+
+    total_teachers = teachers.count()
+    verified_teachers = teachers.filter(is_verified=True).count()
+    unverified_teachers = total_teachers - verified_teachers
+    total_students = students.count()
+    verification_rate = round((verified_teachers / total_teachers) * 100) if total_teachers else 0
 
     stats = {
-        'total_teachers': teachers.count(),
-        'verified_teachers': teachers.filter(is_verified=True).count(),
-        'total_students': students.count(),
+        'total_teachers': total_teachers,
+        'verified_teachers': verified_teachers,
+        'unverified_teachers': unverified_teachers,
+        'total_students': total_students,
         'total_lessons': Lesson.objects.count(),
+        'verification_rate': verification_rate,
     }
+
+    chart_data = {
+        'user_labels': ['Verified Teachers', 'Pending Teachers', 'Students'],
+        'user_counts': [verified_teachers, unverified_teachers, total_students],
+        'subject_labels': [s.name for s in subjects],
+        'subject_counts': [s.lesson_count for s in subjects],
+    }
+
     context = {
         'stats': stats,
         'teachers': teachers,
         'students': students,
         'subjects': subjects,
+        'chart_data': chart_data,
     }
     return render(request, 'adminpanel/dashboard.html', context)
 

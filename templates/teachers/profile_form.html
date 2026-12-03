@@ -7,7 +7,7 @@
             <h3 class="fw-bold mb-3">Edit Teacher Profile</h3>
             <form method="post">
                 {% csrf_token %}
-                {{ form.as_p }}
+                {% include 'includes/form_fields.html' %}
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-tm-primary">Save Profile</button>
                     <a href="{% url 'teacher_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>

@@ -38,3 +38,16 @@ class LessonTests(TestCase):
         self.assertEqual(edit_resp.status_code, 404)
         self.assertEqual(del_resp.status_code, 404)
         self.assertTrue(Lesson.objects.filter(pk=lesson.pk).exists())
+
+    def test_lesson_rejects_non_youtube_url(self):
+        self.client.login(username='ta', password='Password123!')
+        resp = self.client.post(reverse('lesson_create'), {
+            'subject': self.subject.pk,
+            'title': 'Bad Video',
+            'topic': 'Test',
+            'description': 'Testing non-YouTube URL validation.',
+            'video_url': 'https://example.com/not-youtube',
+            'duration_minutes': 15,
+        })
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'Please enter a valid YouTube video URL')

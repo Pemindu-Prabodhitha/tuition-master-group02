@@ -19,7 +19,7 @@
                     <p class="text-muted small mb-4">Choose Student or Teacher role to get started.</p>
                     <form method="post">
                         {% csrf_token %}
-                        {{ form.as_p }}
+                        {% include 'includes/form_fields.html' %}
                         <button type="submit" class="btn btn-tm-teal w-100 py-2 fw-semibold">Create Account</button>
                     </form>
                     <p class="small text-muted mt-3 mb-0">Already have an account? <a href="{% url 'login' %}" class="fw-semibold">Sign in here</a></p>
