@@ -326,3 +326,126 @@ main {
         transition: none;
     }
 }
+
+/* SaaS Admin Portal Layout & Sidebar */
+.admin-shell {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.admin-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--tm-surface);
+    border: 1px solid var(--tm-border);
+    border-radius: 14px;
+    padding: 1.15rem;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    position: sticky;
+    top: 86px;
+}
+
+.admin-sidebar-heading {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tm-muted);
+    padding: 0 0.65rem;
+    margin-bottom: 0.6rem;
+}
+
+.admin-nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.68rem 0.85rem;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--tm-text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.admin-nav-btn:hover {
+    background-color: #EFF6FF;
+    color: var(--tm-primary);
+}
+
+.admin-nav-btn.active {
+    background-color: var(--tm-primary);
+    color: #FFFFFF;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
+}
+
+.admin-nav-btn.active .admin-nav-icon {
+    color: #FFFFFF;
+}
+
+.admin-nav-label {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.admin-nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--tm-muted);
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-tab-pane {
+    display: none;
+    animation: fadeSlideUp 0.25s ease-out both;
+}
+
+.admin-tab-pane.active {
+    display: block;
+}
+
+.filter-pill {
+    border: 1px solid var(--tm-border);
+    background: #FFFFFF;
+    color: var(--tm-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+    border-color: var(--tm-primary);
+    color: var(--tm-primary);
+}
+
+.filter-pill.active {
+    background: var(--tm-primary);
+    border-color: var(--tm-primary);
+    color: #FFFFFF;
+}
+
+@media (max-width: 991.98px) {
+    .admin-shell {
+        flex-direction: column;
+    }
+    .admin-sidebar {
+        width: 100%;
+        position: static;
+    }
+}

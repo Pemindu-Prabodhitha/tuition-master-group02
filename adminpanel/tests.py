@@ -19,6 +19,7 @@ class AdminPanelTests(TestCase):
         self.assertIn('chart_data', dash_resp.context)
         self.assertContains(dash_resp, 'userDistributionChart')
         self.assertContains(dash_resp, 'lessonsBySubjectChart')
+        self.assertContains(dash_resp, 'overallUsersChart')
 
         self.client.post(reverse('admin_verify_teacher', args=[self.teacher.pk]))
         self.teacher.refresh_from_db()
