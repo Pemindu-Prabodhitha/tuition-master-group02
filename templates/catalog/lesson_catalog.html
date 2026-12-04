@@ -43,10 +43,12 @@
         <div class="row g-2 align-items-center">
             <div class="col-md-3">
                 <select name="grade" class="form-select form-select-sm">
-                    <option value="">All Grades (6–13)</option>
-                    <option value="6-9" {% if selected_grade == '6-9' %}selected{% endif %}>Grade 6–9 (Junior)</option>
-                    <option value="O/L" {% if selected_grade == 'O/L' %}selected{% endif %}>G.C.E. O/L (Grade 10–11)</option>
-                    <option value="A/L" {% if selected_grade == 'A/L' %}selected{% endif %}>G.C.E. A/L (Grade 12–13)</option>
+                    <option value="">All A/L Streams</option>
+                    <option value="Physical" {% if selected_grade == 'Physical' %}selected{% endif %}>Physical Science (A/L)</option>
+                    <option value="Bio" {% if selected_grade == 'Bio' %}selected{% endif %}>Bio Science (A/L)</option>
+                    <option value="Commerce" {% if selected_grade == 'Commerce' %}selected{% endif %}>Commerce (A/L)</option>
+                    <option value="Technology" {% if selected_grade == 'Technology' %}selected{% endif %}>Technology / ICT (A/L)</option>
+                    <option value="Arts" {% if selected_grade == 'Arts' %}selected{% endif %}>Arts (A/L)</option>
                 </select>
             </div>
             <div class="col-md-2">

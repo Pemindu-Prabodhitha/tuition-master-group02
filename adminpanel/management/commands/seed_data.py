@@ -20,13 +20,13 @@ class Command(BaseCommand):
         admin_user.set_password('Admin@1234')
         admin_user.save()
 
-        Subject.objects.get_or_create(name='Mathematics (Grade 6-9)', defaults={'grade_level': 'Grade 6-9'})
-        Subject.objects.get_or_create(name='Science (Grade 6-9)', defaults={'grade_level': 'Grade 6-9'})
-        Subject.objects.get_or_create(name='Mathematics (O/L)', defaults={'grade_level': 'G.C.E. O/L (Grade 10-11)'})
-        Subject.objects.get_or_create(name='English', defaults={'grade_level': 'Grade 6-13 (O/L & A/L)'})
-        maths, _ = Subject.objects.get_or_create(name='Combined Mathematics', defaults={'grade_level': 'G.C.E. A/L (Grade 12-13)'})
-        physics, _ = Subject.objects.get_or_create(name='Physics', defaults={'grade_level': 'G.C.E. A/L (Grade 12-13)'})
-        ict, _ = Subject.objects.get_or_create(name='ICT & Python', defaults={'grade_level': 'Grade 6-13 (O/L & A/L)'})
+        maths, _ = Subject.objects.update_or_create(name='Combined Mathematics', defaults={'grade_level': 'Physical Science (A/L)'})
+        physics, _ = Subject.objects.update_or_create(name='Physics', defaults={'grade_level': 'Physical & Bio Science (A/L)'})
+        Subject.objects.update_or_create(name='Chemistry', defaults={'grade_level': 'Physical & Bio Science (A/L)'})
+        Subject.objects.update_or_create(name='Biology', defaults={'grade_level': 'Bio Science (A/L)'})
+        ict, _ = Subject.objects.update_or_create(name='ICT & Python', defaults={'grade_level': 'Technology / All A/L Streams'})
+        Subject.objects.update_or_create(name='Accounting', defaults={'grade_level': 'Commerce (A/L)'})
+        Subject.objects.update_or_create(name='Economics', defaults={'grade_level': 'Commerce & Arts (A/L)'})
 
         t1, _ = User.objects.get_or_create(
             username='kasun_maths',
