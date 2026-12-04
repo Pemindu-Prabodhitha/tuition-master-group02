@@ -3,7 +3,15 @@ from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.utils.http import url_has_allowed_host_and_scheme
 from .forms import RegisterForm, AccountSettingsForm
+
+
+def _get_safe_next_url(request):
+    next_url = request.POST.get('next') or request.GET.get('next')
+    if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+        return next_url
+    return None
 
 
 def register_view(request):
@@ -15,7 +23,8 @@ def register_view(request):
             user = form.save()
             login(request, user)
             messages.success(request, f"Welcome, {user.first_name}! Account created as {user.get_role_display()}.")
-            return redirect('dashboard_redirect')
+            next_url = _get_safe_next_url(request)
+            return redirect(next_url or 'dashboard_redirect')
         messages.error(request, "Please correct the errors below to complete registration.")
     else:
         form = RegisterForm()
@@ -31,7 +40,8 @@ def login_view(request):
             user = form.get_user()
             login(request, user)
             messages.success(request, f"Logged in as {user.username}.")
-            return redirect('dashboard_redirect')
+            next_url = _get_safe_next_url(request)
+            return redirect(next_url or 'dashboard_redirect')
         messages.error(request, "Invalid username or password.")
     else:
         form = AuthenticationForm()

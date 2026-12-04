@@ -94,7 +94,9 @@
                             <span class="avatar-circle" aria-hidden="true">{{ lesson.teacher.first_name|default:lesson.teacher.username|slice:":1"|upper }}</span>
                             <small class="fw-semibold text-dark">{{ lesson.teacher.get_full_name|default:lesson.teacher.username }}</small>
                         </div>
-                        <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-sm btn-tm-primary">Watch</a>
+                        <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-sm btn-tm-primary">
+                            {% if user.is_authenticated %}Watch{% else %}Sign in to Watch{% endif %}
+                        </a>
                     </div>
                 </div>
             </div>

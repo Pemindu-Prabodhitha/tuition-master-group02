@@ -75,7 +75,11 @@ def lesson_catalog(request):
 
 
 def lesson_detail(request, pk):
-    """Displays embedded video player, teacher profile, and dynamic WhatsApp contact link."""
+    """Displays embedded video player, teacher profile, and dynamic WhatsApp contact link (requires sign-in)."""
+    if not request.user.is_authenticated:
+        messages.info(request, "Please sign in or create a free student account to watch this demo lesson.")
+        return redirect(f"/accounts/login/?next={request.path}")
+
     lesson = get_object_or_404(
         Lesson.objects.select_related('teacher', 'subject', 'teacher__teacher_profile'),
         pk=pk

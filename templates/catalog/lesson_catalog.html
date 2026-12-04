@@ -109,7 +109,9 @@
                         <span class="avatar-circle">{{ lesson.teacher.first_name|default:lesson.teacher.username|slice:":1"|upper }}</span>
                         <small class="text-muted fw-medium">{{ lesson.teacher.get_full_name|default:lesson.teacher.username }}</small>
                     </div>
-                    <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-sm btn-tm-teal">Preview</a>
+                    <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-sm btn-tm-teal">
+                        {% if user.is_authenticated %}Preview{% else %}Sign in to Preview{% endif %}
+                    </a>
                 </div>
             </div>
         </div>

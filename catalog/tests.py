@@ -43,6 +43,19 @@ class CatalogTests(TestCase):
         self.assertEqual(search_resp.status_code, 200)
         self.assertContains(search_resp, 'Integration Basics')
 
+        # Unauthenticated visitors are prompted to sign in before watching demo video
+        anon_detail_resp = self.client.get(reverse('lesson_detail', args=[self.lesson.pk]))
+        self.assertEqual(anon_detail_resp.status_code, 302)
+        self.assertIn('/accounts/login/?next=', anon_detail_resp.url)
+
+        # Authenticated student can watch demo and see WhatsApp link
+        student = User.objects.create_user(username='stu_demo', password='Password123!', role=User.Role.STUDENT)
+        login_resp = self.client.post(
+            reverse('login'),
+            {'username': 'stu_demo', 'password': 'Password123!', 'next': reverse('lesson_detail', args=[self.lesson.pk])},
+        )
+        self.assertRedirects(login_resp, reverse('lesson_detail', args=[self.lesson.pk]))
+
         detail_resp = self.client.get(reverse('lesson_detail', args=[self.lesson.pk]))
         self.assertEqual(detail_resp.status_code, 200)
         self.assertContains(detail_resp, 'https://www.youtube.com/embed/dQw4w9WgXcQ')
