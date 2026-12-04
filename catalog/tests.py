@@ -56,3 +56,19 @@ class CatalogTests(TestCase):
         miss_resp = self.client.get(reverse('lesson_catalog'), {'city': 'Galle'})
         self.assertEqual(miss_resp.status_code, 200)
         self.assertNotContains(miss_resp, 'Integration Basics')
+
+    def test_about_and_contact_pages(self):
+        about_resp = self.client.get(reverse('about'))
+        self.assertEqual(about_resp.status_code, 200)
+        self.assertContains(about_resp, 'About Tuition Master')
+
+        contact_get = self.client.get(reverse('contact'))
+        self.assertEqual(contact_get.status_code, 200)
+
+        contact_post = self.client.post(reverse('contact'), {
+            'name': 'Nimal Perera',
+            'email': 'nimal@example.com',
+            'subject': 'A/L Physics Inquiry',
+            'message': 'Looking for verified A/L Physics demo lessons in Colombo.',
+        })
+        self.assertRedirects(contact_post, reverse('contact'))

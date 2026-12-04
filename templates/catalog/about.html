@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About Us | Tuition Master Sri Lanka{% endblock %}
+{% block meta_description %}Learn how Tuition Master helps Sri Lankan G.C.E. A/L students preview verified tutors' demo lessons before enrolling.{% endblock %}
+{% block content %}
+<section class="hero-tm p-4 p-md-5 rounded-4 text-white mb-5 shadow-sm">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge bg-warning text-dark fw-semibold mb-2 px-3 py-2 rounded-pill">About Tuition Master</span>
+            <h1 class="display-6 fw-bold mb-3">Empowering Sri Lankan A/L Students with Transparent Choice</h1>
+            <p class="lead opacity-90 mb-0">
+                Choosing the right G.C.E. A/L tutor shouldn't be guesswork. Tuition Master lets students watch real demo lessons first, verify tutor qualifications, and connect directly with zero middleman fees.
+            </p>
+        </div>
+        <div class="col-lg-4 d-none d-lg-block">
+            <img src="{% static 'images/auth-visual.jpg' %}" alt="Sri Lankan A/L study desk" class="img-fluid rounded-4 shadow-sm">
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <h2 class="h4 fw-bold mb-4">How Tuition Master Works</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card card-tm card-hover p-4 h-100">
+                <span class="badge badge-tm-navy align-self-start mb-3 px-3 py-2">Step 1</span>
+                <h3 class="h5 fw-bold mb-2">Preview Demo Lessons</h3>
+                <p class="text-muted small mb-0">Watch authentic topic explanations across Physical Science, Bio Science, Commerce, Technology, and Arts before committing to a class.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-tm card-hover p-4 h-100">
+                <span class="badge badge-tm-navy align-self-start mb-3 px-3 py-2">Step 2</span>
+                <h3 class="h5 fw-bold mb-2">Check Verified Profiles</h3>
+                <p class="text-muted small mb-0">Review academic qualifications, teaching experience, city location, and indicative hourly fees verified by our admin team.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-tm card-hover p-4 h-100">
+                <span class="badge badge-tm-navy align-self-start mb-3 px-3 py-2">Step 3</span>
+                <h3 class="h5 fw-bold mb-2">Connect Directly</h3>
+                <p class="text-muted small mb-0">Message tutors directly on WhatsApp or call them to arrange individual or group classes with zero platform commission.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card card-tm p-4 p-md-5 bg-white">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <h2 class="h4 fw-bold mb-2">Built by University of Kelaniya — Group 02</h2>
+            <p class="text-muted mb-0">
+                Developed as part of COMP 21034 (Python Programming Mini Project), Tuition Master combines Django's modular architecture with clean, accessible design tailored for Sri Lankan A/L education.
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a href="{% url 'lesson_catalog' %}" class="btn btn-tm-primary px-4 py-2 fw-semibold">Explore Demo Lessons</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

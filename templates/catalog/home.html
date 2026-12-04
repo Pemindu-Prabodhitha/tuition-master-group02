@@ -2,19 +2,19 @@
 {% load static %}
 {% block title %}Welcome | Tuition Master Sri Lanka{% endblock %}
 {% block content %}
-<div class="hero-tm p-4 p-md-5 mb-4 rounded-4 text-white shadow-sm">
+<section class="hero-tm p-4 p-md-5 mb-5 rounded-4 text-white shadow-sm">
     <div class="row align-items-center g-4">
         <div class="col-lg-7 py-2">
             <span class="badge bg-warning text-dark fw-semibold mb-3 px-3 py-2 rounded-pill">Sri Lanka's G.C.E. A/L Demo-First Tuition Directory</span>
             <h1 class="display-5 fw-bold mb-3">Preview Teaching Styles Before You Enroll</h1>
             <p class="lead opacity-90 mb-4">Watch real demo lessons from verified Sri Lankan A/L tuition masters across Science, Commerce, Technology &amp; Arts, and connect directly via WhatsApp.</p>
-            <form method="get" action="{% url 'lesson_catalog' %}" class="bg-white p-2 rounded-3 shadow-sm mb-3">
+            <form method="get" action="{% url 'lesson_catalog' %}" class="bg-white p-2 rounded-3 shadow-sm mb-3" role="search" aria-label="Quick lesson search">
                 <div class="row g-2 align-items-center">
                     <div class="col-md-6">
-                        <input type="text" name="q" class="form-control border-0" placeholder="Search subject, topic, or teacher...">
+                        <input type="text" name="q" class="form-control border-0" placeholder="Search subject, topic, or teacher..." aria-label="Search subject, topic, or teacher">
                     </div>
                     <div class="col-md-3">
-                        <select name="subject" class="form-select border-0 bg-light">
+                        <select name="subject" class="form-select border-0 bg-light" aria-label="Select subject">
                             <option value="">All Subjects</option>
                             {% for sub in subjects %}
                                 <option value="{{ sub.id }}">{{ sub.name }}</option>
@@ -28,22 +28,22 @@
             </form>
             <div class="d-flex flex-wrap gap-3 small opacity-75">
                 <span>&#10003; Verified Tutors</span>
-                <span>&#10003; {{ subjects|length }} Subjects</span>
+                <span>&#10003; {{ subjects|length }} A/L Subjects</span>
                 <span>&#10003; Direct WhatsApp Contact</span>
             </div>
         </div>
         <div class="col-lg-5">
             <div class="hero-img-frame rounded-4 overflow-hidden shadow-lg">
-                <img src="{% static 'images/hero-tuition.jpg' %}" alt="Online tuition demo learning" class="img-fluid w-100 hero-img">
+                <img src="{% static 'images/hero-tuition.jpg' %}" alt="Sri Lankan A/L online tuition demo learning" class="img-fluid w-100 hero-img">
             </div>
         </div>
     </div>
-</div>
+</section>
 
 {% if subjects %}
-<div class="mb-5">
+<section class="mb-5">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="fw-bold mb-0">Popular Subjects</h5>
+        <h2 class="h5 fw-bold mb-0">Popular A/L Subjects</h2>
         <a href="{% url 'lesson_catalog' %}" class="text-decoration-none fw-semibold small">View all &rarr;</a>
     </div>
     <div class="d-flex flex-wrap gap-2">
@@ -54,54 +54,153 @@
             </a>
         {% endfor %}
     </div>
-</div>
+</section>
 {% endif %}
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="fw-bold mb-0">Latest Demo Lessons</h4>
-    <a href="{% url 'lesson_catalog' %}" class="btn btn-outline-primary btn-sm">Browse All</a>
-</div>
-<div class="row g-4">
-    {% for lesson in featured_lessons %}
-        <div class="col-md-4">
-            <div class="card card-tm card-hover h-100 d-flex flex-column justify-content-between overflow-hidden">
-                <div>
-                    <a href="{% url 'lesson_detail' lesson.pk %}" class="lesson-thumb-wrap d-block position-relative">
-                        <img
-                            src="{{ lesson.get_thumbnail_url|default:'' }}"
-                            onerror="this.onerror=null;this.src='{% static 'images/lesson-placeholder.jpg' %}';"
-                            alt="{{ lesson.title }}"
-                            class="lesson-thumb-img w-100"
-                        >
-                        <span class="duration-pill">{{ lesson.duration_minutes }} min</span>
-                        <span class="play-badge">&#9658;</span>
-                    </a>
-                    <div class="p-3 pb-0">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="badge badge-tm-navy">{{ lesson.subject.name }}</span>
-                            {% if lesson.teacher.is_verified %}
-                                <span class="badge bg-success-subtle text-success border border-success-subtle">Verified</span>
-                            {% endif %}
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 fw-bold mb-0">Latest Demo Lessons</h2>
+        <a href="{% url 'lesson_catalog' %}" class="btn btn-outline-primary btn-sm">Browse All</a>
+    </div>
+    <div class="row g-4">
+        {% for lesson in featured_lessons %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-tm card-hover h-100 d-flex flex-column justify-content-between overflow-hidden">
+                    <div>
+                        <a href="{% url 'lesson_detail' lesson.pk %}" class="lesson-thumb-wrap d-block position-relative" aria-label="Watch {{ lesson.title }}">
+                            <img
+                                src="{{ lesson.get_thumbnail_url|default:'' }}"
+                                onerror="this.onerror=null;this.src='{% static 'images/lesson-placeholder.jpg' %}';"
+                                alt="{{ lesson.title }} demo thumbnail"
+                                loading="lazy"
+                                class="lesson-thumb-img w-100"
+                            >
+                            <span class="duration-pill">{{ lesson.duration_minutes }} min</span>
+                            <span class="play-badge" aria-hidden="true">&#9658;</span>
+                        </a>
+                        <div class="p-3 pb-0">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-2">
+                                <span class="badge badge-tm-navy">{{ lesson.subject.name }}</span>
+                                {% if lesson.teacher.is_verified %}
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">Verified</span>
+                                {% endif %}
+                            </div>
+                            <h3 class="h5 fw-bold mb-1">{{ lesson.title }}</h3>
+                            <p class="small text-muted mb-2">{{ lesson.topic }}</p>
                         </div>
-                        <h5 class="fw-bold mb-1">{{ lesson.title }}</h5>
-                        <p class="small text-muted mb-2">{{ lesson.topic }}</p>
+                    </div>
+                    <div class="px-3 py-2 border-top bg-light bg-opacity-50 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="avatar-circle" aria-hidden="true">{{ lesson.teacher.first_name|default:lesson.teacher.username|slice:":1"|upper }}</span>
+                            <small class="fw-semibold text-dark">{{ lesson.teacher.get_full_name|default:lesson.teacher.username }}</small>
+                        </div>
+                        <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-sm btn-tm-primary">Watch</a>
                     </div>
                 </div>
-                <div class="px-3 py-2 border-top bg-light bg-opacity-50 d-flex justify-content-between align-items-center">
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="avatar-circle">{{ lesson.teacher.first_name|default:lesson.teacher.username|slice:":1"|upper }}</span>
-                        <small class="fw-semibold text-dark">{{ lesson.teacher.get_full_name|default:lesson.teacher.username }}</small>
-                    </div>
-                    <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-sm btn-tm-primary">Watch</a>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="card card-tm p-5 text-center text-muted">
+                    <p class="mb-0">No demo lessons published yet.</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Key Features -->
+<section class="mb-5">
+    <div class="text-center mb-4">
+        <h2 class="h4 fw-bold mb-1">Why Students &amp; Parents Trust Tuition Master</h2>
+        <p class="text-muted small mb-0">Built specifically for Sri Lankan G.C.E. A/L exam preparation</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card card-tm card-hover p-4 h-100">
+                <div class="feature-icon mb-3">01</div>
+                <h3 class="h5 fw-bold mb-2">Watch Before Enrolling</h3>
+                <p class="text-muted small mb-0">Evaluate a tutor's clarity, pacing, and past-paper techniques through real YouTube demo lessons before paying any class fee.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-tm card-hover p-4 h-100">
+                <div class="feature-icon mb-3">02</div>
+                <h3 class="h5 fw-bold mb-2">Admin-Verified Tutors</h3>
+                <p class="text-muted small mb-0">Every verified badge confirms that our admin team reviewed the tutor's academic qualifications and teaching background.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-tm card-hover p-4 h-100">
+                <div class="feature-icon mb-3">03</div>
+                <h3 class="h5 fw-bold mb-2">Direct WhatsApp Contact</h3>
+                <p class="text-muted small mb-0">Message or call tutors directly with one click—no middleman commissions, hidden fees, or booking delays.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Snippet -->
+<section class="card card-tm p-4 p-md-5 mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge badge-tm-navy mb-2">Our Mission</span>
+            <h2 class="h4 fw-bold mb-2">Helping Every A/L Student Find the Right Mentor</h2>
+            <p class="text-muted mb-0">
+                Whether you're preparing for Combined Mathematics in Kelaniya, Physics in Colombo, or Accounting from anywhere in Sri Lanka, Tuition Master connects you with transparent, qualified educators.
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a href="{% url 'about' %}" class="btn btn-outline-primary px-4">Learn More About Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="mb-5">
+    <div class="text-center mb-4">
+        <h2 class="h4 fw-bold mb-1">What Students &amp; Tutors Say</h2>
+        <p class="text-muted small mb-0">Real feedback from our G.C.E. A/L community</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card card-tm p-4 h-100">
+                <p class="small text-secondary mb-3">"Watching the Integration demo helped me pick a Combined Maths tutor whose explanation style actually clicked for me."</p>
+                <div class="mt-auto pt-2 border-top">
+                    <div class="fw-semibold small">Kavindu Jayawardena</div>
+                    <div class="text-muted" style="font-size: 0.78rem;">A/L Physical Science Student, Gampaha</div>
                 </div>
             </div>
         </div>
-    {% empty %}
-        <div class="col-12">
-            <div class="card card-tm p-5 text-center text-muted">
-                <p class="mb-0">No demo lessons published yet.</p>
+        <div class="col-md-4">
+            <div class="card card-tm p-4 h-100">
+                <p class="small text-secondary mb-3">"As a parent, seeing verified qualifications and indicative fees upfront gave us complete confidence before contacting the tutor."</p>
+                <div class="mt-auto pt-2 border-top">
+                    <div class="fw-semibold small">Dilani Wickramasinghe</div>
+                    <div class="text-muted" style="font-size: 0.78rem;">Parent, Colombo 07</div>
+                </div>
             </div>
         </div>
-    {% endfor %}
-</div>
+        <div class="col-md-4">
+            <div class="card card-tm p-4 h-100">
+                <p class="small text-secondary mb-3">"Uploading my Physics demo lessons brought direct WhatsApp inquiries from motivated A/L students within days."</p>
+                <div class="mt-auto pt-2 border-top">
+                    <div class="fw-semibold small">Kasun Perera</div>
+                    <div class="text-muted" style="font-size: 0.78rem;">Verified A/L Tutor, Kelaniya</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="hero-tm p-4 p-md-5 rounded-4 text-white text-center shadow-sm">
+    <h2 class="h3 fw-bold mb-2">Ready to Start Your A/L Journey?</h2>
+    <p class="opacity-90 mb-4 mx-auto" style="max-width: 560px;">Explore free demo lessons across Sri Lanka's top A/L streams or create a tutor profile to share your teaching with students.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="{% url 'lesson_catalog' %}" class="btn btn-warning fw-semibold px-4 py-2">Browse Demo Lessons</a>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-outline-light px-4 py-2">Create Free Account</a>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}

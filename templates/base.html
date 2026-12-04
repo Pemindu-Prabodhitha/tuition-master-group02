@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Tuition Master | Online Lesson Platform{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Sri Lanka's G.C.E. A/L demo-first tuition platform. Watch verified tutor demo lessons and connect directly via WhatsApp.{% endblock %}">
+    <meta property="og:title" content="Tuition Master Sri Lanka | G.C.E. A/L Demo Lessons">
+    <meta property="og:description" content="Preview teaching styles from verified Sri Lankan A/L tuition masters before you enroll.">
+    <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -13,30 +17,37 @@
     <link rel="stylesheet" href="{% static 'css/main.css' %}">
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <header class="sticky-top">
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-tm py-3">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-tm py-3" aria-label="Main navigation">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{% url 'home' %}">
                 <img src="{% static 'images/logo.svg' %}" alt="Tuition Master Logo" width="34" height="34" class="brand-logo">
                 <span>Tuition Master</span>
             </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navMenu">
                 <ul class="navbar-nav me-auto ms-lg-3 gap-lg-1">
                     <li class="nav-item">
-                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active fw-semibold{% endif %}" href="{% url 'home' %}">Home</a>
+                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active fw-semibold{% endif %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %} href="{% url 'home' %}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {% if request.resolver_match.url_name == 'lesson_catalog' %}active fw-semibold{% endif %}" href="{% url 'lesson_catalog' %}">Browse Lessons</a>
+                        <a class="nav-link {% if request.resolver_match.url_name == 'lesson_catalog' %}active fw-semibold{% endif %}" {% if request.resolver_match.url_name == 'lesson_catalog' %}aria-current="page"{% endif %} href="{% url 'lesson_catalog' %}">Browse Lessons</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active fw-semibold{% endif %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %} href="{% url 'about' %}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active fw-semibold{% endif %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %} href="{% url 'contact' %}">Contact</a>
                     </li>
                     {% if user.is_authenticated %}
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'dashboard_redirect' %}">My Dashboard</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {% if request.resolver_match.url_name == 'account_settings' %}active fw-semibold{% endif %}" href="{% url 'account_settings' %}">Settings</a>
+                            <a class="nav-link {% if request.resolver_match.url_name == 'account_settings' %}active fw-semibold{% endif %}" {% if request.resolver_match.url_name == 'account_settings' %}aria-current="page"{% endif %} href="{% url 'account_settings' %}">Settings</a>
                         </li>
                     {% endif %}
                 </ul>
@@ -64,7 +75,7 @@
     </nav>
 </header>
 
-<main class="container py-4 py-md-5">
+<main id="main-content" class="container py-4 py-md-5">
     {% if messages %}
         {% for message in messages %}
             <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm" role="alert">
@@ -96,11 +107,12 @@
                 <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
                     <li><a href="{% url 'home' %}" class="footer-link">Home</a></li>
                     <li><a href="{% url 'lesson_catalog' %}" class="footer-link">Browse Demo Lessons</a></li>
-                    <li><a href="{% url 'lesson_catalog' %}?verified=1" class="footer-link">Verified Tutors</a></li>
+                    <li><a href="{% url 'about' %}" class="footer-link">About Us</a></li>
+                    <li><a href="{% url 'contact' %}" class="footer-link">Contact Support</a></li>
                 </ul>
             </div>
             <div class="col-6 col-lg-4">
-                <h6 class="text-white fw-semibold small text-uppercase mb-3">Account</h6>
+                <h6 class="text-white fw-semibold small text-uppercase mb-3">Account &amp; Links</h6>
                 <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
                     {% if user.is_authenticated %}
                         <li><a href="{% url 'dashboard_redirect' %}" class="footer-link">My Workspace</a></li>
@@ -110,6 +122,7 @@
                         <li><a href="{% url 'login' %}" class="footer-link">Sign In</a></li>
                         <li><a href="{% url 'register' %}" class="footer-link">Create Student / Teacher Account</a></li>
                     {% endif %}
+                    <li><a href="https://github.com/Pemindu-Prabodhitha/tuition-master-group02" target="_blank" rel="noopener" class="footer-link">GitHub Repository</a></li>
                 </ul>
             </div>
         </div>

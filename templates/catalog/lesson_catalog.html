@@ -12,10 +12,10 @@
 
 <form method="get" class="card card-tm p-3 mb-4 shadow-sm">
     <div class="row g-2 align-items-center">
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-4">
             <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search topic, title, or teacher...">
         </div>
-        <div class="col-md-3">
+        <div class="col-md-6 col-lg-3">
             <select name="subject" class="form-select">
                 <option value="">All Subjects</option>
                 {% for sub in subjects %}
@@ -23,7 +23,7 @@
                 {% endfor %}
             </select>
         </div>
-        <div class="col-md-2">
+        <div class="col-md-6 col-lg-2">
             <select name="city" class="form-select">
                 <option value="">All Cities</option>
                 {% for c in cities %}
@@ -31,7 +31,7 @@
                 {% endfor %}
             </select>
         </div>
-        <div class="col-md-3 d-flex gap-2">
+        <div class="col-md-6 col-lg-3 d-flex gap-2">
             <button type="submit" class="btn btn-tm-primary flex-grow-1">Search</button>
             <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#moreFilters" aria-expanded="false">
                 Filters
@@ -81,21 +81,22 @@
 
 <div class="row g-4">
     {% for lesson in lessons %}
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-4">
             <div class="card card-tm card-hover h-100 d-flex flex-column justify-content-between overflow-hidden">
                 <div>
                     <a href="{% url 'lesson_detail' lesson.pk %}" class="lesson-thumb-wrap d-block position-relative">
                         <img
                             src="{{ lesson.get_thumbnail_url|default:'' }}"
                             onerror="this.onerror=null;this.src='{% static 'images/lesson-placeholder.jpg' %}';"
-                            alt="{{ lesson.title }}"
+                            alt="{{ lesson.title }} demo thumbnail"
+                            loading="lazy"
                             class="lesson-thumb-img w-100"
                         >
                         <span class="duration-pill">{{ lesson.duration_minutes }} min</span>
                         <span class="play-badge">&#9658;</span>
                     </a>
                     <div class="p-3 pb-0">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-2">
                             <span class="badge badge-tm-navy">{{ lesson.subject.name }}</span>
                             {% if lesson.teacher.is_verified %}<span class="badge bg-success-subtle text-success border border-success-subtle">Verified</span>{% endif %}
                         </div>

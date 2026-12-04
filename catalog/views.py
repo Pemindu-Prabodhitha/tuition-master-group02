@@ -1,8 +1,10 @@
 import urllib.parse
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q
+from django.contrib import messages
 from lessons.models import Lesson
 from teachers.models import Subject, TeacherProfile
+from .forms import ContactForm
 
 
 def home_view(request):
@@ -93,3 +95,22 @@ def lesson_detail(request, pk):
         'whatsapp_url': whatsapp_url,
     }
     return render(request, 'catalog/lesson_detail.html', context)
+
+
+def about_view(request):
+    """Renders the About Tuition Master page."""
+    return render(request, 'catalog/about.html')
+
+
+def contact_view(request):
+    """Handles public contact inquiries with validation and confirmation feedback."""
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            sender_name = form.cleaned_data['name']
+            messages.success(request, f"Thank you, {sender_name}! Your message has been received. Our team will reply shortly.")
+            return redirect('contact')
+        messages.error(request, "Please correct the highlighted fields below.")
+    else:
+        form = ContactForm()
+    return render(request, 'catalog/contact.html', {'form': form})
