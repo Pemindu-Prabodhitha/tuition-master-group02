@@ -20,9 +20,13 @@ class Command(BaseCommand):
         admin_user.set_password('Admin@1234')
         admin_user.save()
 
-        maths, _ = Subject.objects.get_or_create(name='Combined Mathematics', defaults={'grade_level': 'G.C.E. A/L'})
-        physics, _ = Subject.objects.get_or_create(name='Physics', defaults={'grade_level': 'G.C.E. A/L'})
-        ict, _ = Subject.objects.get_or_create(name='ICT & Python', defaults={'grade_level': 'G.C.E. A/L'})
+        Subject.objects.get_or_create(name='Mathematics (Grade 6-9)', defaults={'grade_level': 'Grade 6-9'})
+        Subject.objects.get_or_create(name='Science (Grade 6-9)', defaults={'grade_level': 'Grade 6-9'})
+        Subject.objects.get_or_create(name='Mathematics (O/L)', defaults={'grade_level': 'G.C.E. O/L (Grade 10-11)'})
+        Subject.objects.get_or_create(name='English', defaults={'grade_level': 'Grade 6-13 (O/L & A/L)'})
+        maths, _ = Subject.objects.get_or_create(name='Combined Mathematics', defaults={'grade_level': 'G.C.E. A/L (Grade 12-13)'})
+        physics, _ = Subject.objects.get_or_create(name='Physics', defaults={'grade_level': 'G.C.E. A/L (Grade 12-13)'})
+        ict, _ = Subject.objects.get_or_create(name='ICT & Python', defaults={'grade_level': 'Grade 6-13 (O/L & A/L)'})
 
         t1, _ = User.objects.get_or_create(
             username='kasun_maths',

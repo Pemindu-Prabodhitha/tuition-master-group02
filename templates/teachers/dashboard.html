@@ -48,8 +48,13 @@
                     <form method="post" action="{% url 'teacher_add_subject' %}" class="p-2 bg-light rounded-3 border">
                         {% csrf_token %}
                         <div class="input-group input-group-sm mb-2">
-                            <input type="text" name="subject_name" class="form-control" placeholder="New subject (e.g., Chemistry)" required>
-                            <input type="text" name="grade_level" class="form-control" value="G.C.E. A/L" placeholder="Level" style="max-width: 110px;">
+                            <input type="text" name="subject_name" class="form-control" placeholder="New subject (e.g., Science)" required>
+                            <select name="grade_level" class="form-select" style="max-width: 145px;">
+                                <option value="Grade 6-9">Grade 6–9</option>
+                                <option value="G.C.E. O/L (Grade 10-11)">O/L (10–11)</option>
+                                <option value="G.C.E. A/L (Grade 12-13)" selected>A/L (12–13)</option>
+                                <option value="Grade 6-13 (O/L & A/L)">Grade 6–13</option>
+                            </select>
                         </div>
                         <button type="submit" class="btn btn-sm btn-tm-primary w-100">Save Subject</button>
                     </form>

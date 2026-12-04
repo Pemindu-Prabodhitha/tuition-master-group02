@@ -39,14 +39,22 @@
         </div>
     </div>
 
-    <div class="collapse {% if selected_max_fee or verified_only or sort_by != 'newest' %}show{% endif %} mt-3 pt-3 border-top" id="moreFilters">
+    <div class="collapse {% if selected_grade or selected_max_fee or verified_only or sort_by != 'newest' %}show{% endif %} mt-3 pt-3 border-top" id="moreFilters">
         <div class="row g-2 align-items-center">
             <div class="col-md-3">
+                <select name="grade" class="form-select form-select-sm">
+                    <option value="">All Grades (6–13)</option>
+                    <option value="6-9" {% if selected_grade == '6-9' %}selected{% endif %}>Grade 6–9 (Junior)</option>
+                    <option value="O/L" {% if selected_grade == 'O/L' %}selected{% endif %}>G.C.E. O/L (Grade 10–11)</option>
+                    <option value="A/L" {% if selected_grade == 'A/L' %}selected{% endif %}>G.C.E. A/L (Grade 12–13)</option>
+                </select>
+            </div>
+            <div class="col-md-2">
                 <select name="max_fee" class="form-select form-select-sm">
-                    <option value="">Any Hourly Fee</option>
-                    <option value="1500" {% if selected_max_fee == '1500' %}selected{% endif %}>Up to LKR 1,500/hr</option>
-                    <option value="2000" {% if selected_max_fee == '2000' %}selected{% endif %}>Up to LKR 2,000/hr</option>
-                    <option value="3000" {% if selected_max_fee == '3000' %}selected{% endif %}>Up to LKR 3,000/hr</option>
+                    <option value="">Any Fee</option>
+                    <option value="1500" {% if selected_max_fee == '1500' %}selected{% endif %}>≤ LKR 1,500/hr</option>
+                    <option value="2000" {% if selected_max_fee == '2000' %}selected{% endif %}>≤ LKR 2,000/hr</option>
+                    <option value="3000" {% if selected_max_fee == '3000' %}selected{% endif %}>≤ LKR 3,000/hr</option>
                 </select>
             </div>
             <div class="col-md-3">
@@ -56,13 +64,13 @@
                     <option value="fee_low" {% if sort_by == 'fee_low' %}selected{% endif %}>Sort: Lowest Fee</option>
                 </select>
             </div>
-            <div class="col-md-3">
-                <div class="form-check ms-md-2">
+            <div class="col-md-2">
+                <div class="form-check ms-md-1">
                     <input class="form-check-input" type="checkbox" name="verified" value="1" id="verCheck" {% if verified_only %}checked{% endif %}>
-                    <label class="form-check-label small fw-medium" for="verCheck">Verified Tutors Only</label>
+                    <label class="form-check-label small fw-medium" for="verCheck">Verified</label>
                 </div>
             </div>
-            <div class="col-md-3 text-md-end">
+            <div class="col-md-2 text-md-end">
                 <a href="{% url 'lesson_catalog' %}" class="btn btn-link btn-sm text-decoration-none text-muted">Reset all</a>
             </div>
         </div>

@@ -17,9 +17,10 @@ def home_view(request):
 
 
 def lesson_catalog(request):
-    """Filters lessons by keyword, subject, city, max fee, verification, and sort order."""
+    """Filters lessons by keyword, subject, grade level, city, max fee, verification, and sort order."""
     query = request.GET.get('q', '').strip()
     subject_id = request.GET.get('subject', '').strip()
+    grade = request.GET.get('grade', '').strip()
     city = request.GET.get('city', '').strip()
     max_fee = request.GET.get('max_fee', '').strip()
     verified_only = request.GET.get('verified', '') == '1'
@@ -38,6 +39,8 @@ def lesson_catalog(request):
         )
     if subject_id.isdigit():
         lessons = lessons.filter(subject_id=int(subject_id))
+    if grade:
+        lessons = lessons.filter(subject__grade_level__icontains=grade)
     if city:
         lessons = lessons.filter(teacher__teacher_profile__city__iexact=city)
     if max_fee.isdigit():
@@ -60,6 +63,7 @@ def lesson_catalog(request):
         'cities': cities,
         'query': query,
         'selected_subject': subject_id,
+        'selected_grade': grade,
         'selected_city': city,
         'selected_max_fee': max_fee,
         'verified_only': verified_only,

@@ -175,8 +175,13 @@
                     <input type="text" id="subjectName" name="subject_name" class="form-control" placeholder="e.g., Chemistry" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold" for="gradeLevel">Grade Level</label>
-                    <input type="text" id="gradeLevel" name="grade_level" class="form-control" value="G.C.E. A/L" placeholder="e.g., G.C.E. A/L">
+                    <label class="form-label small fw-semibold" for="gradeLevel">Grade Level (Grade 6–13)</label>
+                    <select id="gradeLevel" name="grade_level" class="form-select">
+                        <option value="Grade 6-9">Grade 6–9 (Junior Secondary)</option>
+                        <option value="G.C.E. O/L (Grade 10-11)">G.C.E. O/L (Grade 10–11)</option>
+                        <option value="G.C.E. A/L (Grade 12-13)" selected>G.C.E. A/L (Grade 12–13)</option>
+                        <option value="Grade 6-13 (O/L & A/L)">All Grades (Grade 6–13)</option>
+                    </select>
                 </div>
                 <button type="submit" class="btn btn-tm-primary w-100">Add Subject</button>
             </form>
